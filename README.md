@@ -23,6 +23,8 @@
 BEAM — десктопный VPN/прокси-клиент для Windows, macOS и Linux на собственном
 форке Xray-core и собственном TUN-стеке.
 
+(также доступна версия для Android: [BEAM Mobile](https://github.com/AcelateOrg/beam-mobile) )
+
 ## Возможности
 
 - **VLESS / VMess / Trojan / Shadowsocks / Hysteria2** — все современные протоколы.
