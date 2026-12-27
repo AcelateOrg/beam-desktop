@@ -9,6 +9,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
 	"beam-app/internal/application/profile"
+	"beam-app/internal/platform"
 	"beam-app/internal/presentation/wails/dto"
 	oldProfile "beam-bridge/core/profile"
 	"beam-bridge/core/types"
@@ -125,12 +126,12 @@ func (h *ProfileHandler) SaveProfileBeamFile(id string, suggestedName string) ty
 	}
 
 	path, err := runtime.SaveFileDialog(ctx, runtime.SaveDialogOptions{
-		Title:                "Save profile",
+		Title:                h.rt.DialogLabel("Save profile", "Сачувај профил"),
 		DefaultFilename:      ensureExt(suggestedName, ".beam"),
 		CanCreateDirectories: true,
 		Filters: []runtime.FileFilter{
-			{DisplayName: "Beam profile (*.beam)", Pattern: "*.beam"},
-			{DisplayName: "All files", Pattern: "*.*"},
+			{DisplayName: h.rt.DialogLabel(platform.DisplayName+" profile (*.beam)", "Профил апликације "+platform.DisplayName+" (*.beam)"), Pattern: "*.beam"},
+			{DisplayName: h.rt.DialogLabel("All files", "Све датотеке"), Pattern: "*.*"},
 		},
 	})
 	if err != nil {
@@ -169,12 +170,12 @@ func (h *ProfileHandler) SaveProfileLinksFile(id string, suggestedName string) t
 	}
 
 	path, err := runtime.SaveFileDialog(ctx, runtime.SaveDialogOptions{
-		Title:                "Save links",
+		Title:                h.rt.DialogLabel("Save links", "Сачувај линкове"),
 		DefaultFilename:      ensureExt(suggestedName, ".txt"),
 		CanCreateDirectories: true,
 		Filters: []runtime.FileFilter{
-			{DisplayName: "Text file (*.txt)", Pattern: "*.txt"},
-			{DisplayName: "All files", Pattern: "*.*"},
+			{DisplayName: h.rt.DialogLabel("Text file (*.txt)", "Текстуална датотека (*.txt)"), Pattern: "*.txt"},
+			{DisplayName: h.rt.DialogLabel("All files", "Све датотеке"), Pattern: "*.*"},
 		},
 	})
 	if err != nil {

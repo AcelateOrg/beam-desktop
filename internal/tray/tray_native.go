@@ -91,15 +91,15 @@ var trayCatalog = map[string]trayStrings{
 	"en": {
 		initializing:     "Initializing...",
 		statusTooltip:    "Current VPN status",
-		openTitle:        "Open BEAM",
-		openTooltip:      "Show the BEAM window",
+		openTitle:        "Open " + platform.DisplayName,
+		openTooltip:      "Show the " + platform.DisplayName + " window",
 		vpnTooltip:       "Quick VPN control",
 		gpuEnableTitle:   "Restart with GPU acceleration",
-		gpuEnableTip:     "Render the BEAM window on the GPU again",
+		gpuEnableTip:     "Render the " + platform.DisplayName + " window on the GPU again",
 		gpuDisableTitle:  "Black window? Restart without GPU",
-		gpuDisableTip:    "Render the BEAM window in software",
+		gpuDisableTip:    "Render the " + platform.DisplayName + " window in software",
 		quitTitle:        "Quit",
-		quitTooltip:      "Close BEAM",
+		quitTooltip:      "Close " + platform.DisplayName,
 		connecting:       "VPN: connecting...",
 		connectingTip:    "Connecting",
 		connectingAct:    "Connecting...",
@@ -113,24 +113,24 @@ var trayCatalog = map[string]trayStrings{
 		noInternet:       "VPN: no internet",
 		noInternetTip:    "Connected, but no internet",
 		disableVPN:       "Disable VPN",
-		disableVPNTip:    "Disable the VPN in BEAM",
+		disableVPNTip:    "Disable the VPN in " + platform.DisplayName,
 		disconnected:     "VPN: disconnected",
 		disconnectedTip:  "Disconnected",
 		enableVPN:        "Enable VPN",
-		enableVPNTip:     "Enable the VPN in BEAM",
+		enableVPNTip:     "Enable the VPN in " + platform.DisplayName,
 	},
 	"ru": {
 		initializing:     "Запуск...",
 		statusTooltip:    "Текущий статус VPN",
-		openTitle:        "Открыть BEAM",
-		openTooltip:      "Показать окно BEAM",
+		openTitle:        "Открыть «" + platform.DisplayName + "»",
+		openTooltip:      "Показать окно «" + platform.DisplayName + "»",
 		vpnTooltip:       "Быстрое управление VPN",
 		gpuEnableTitle:   "Перезапустить с GPU-ускорением",
-		gpuEnableTip:     "Снова рисовать окно BEAM на GPU",
+		gpuEnableTip:     "Снова рисовать окно «" + platform.DisplayName + "» на GPU",
 		gpuDisableTitle:  "Чёрное окно? Перезапустить без GPU",
-		gpuDisableTip:    "Рисовать окно BEAM программно",
+		gpuDisableTip:    "Рисовать окно «" + platform.DisplayName + "» программно",
 		quitTitle:        "Выйти",
-		quitTooltip:      "Закрыть BEAM",
+		quitTooltip:      "Закрыть «" + platform.DisplayName + "»",
 		connecting:       "VPN: подключение...",
 		connectingTip:    "Подключение",
 		connectingAct:    "Подключение...",
@@ -144,11 +144,11 @@ var trayCatalog = map[string]trayStrings{
 		noInternet:       "VPN: нет интернета",
 		noInternetTip:    "Подключено, но нет интернета",
 		disableVPN:       "Отключить VPN",
-		disableVPNTip:    "Отключить VPN в BEAM",
+		disableVPNTip:    "Отключить VPN в «" + platform.DisplayName + "»",
 		disconnected:     "VPN: отключено",
 		disconnectedTip:  "Отключено",
 		enableVPN:        "Включить VPN",
-		enableVPNTip:     "Включить VPN в BEAM",
+		enableVPNTip:     "Включить VPN в «" + platform.DisplayName + "»",
 	},
 }
 
@@ -342,9 +342,9 @@ func (t *beamTray) syncLocked(status types.VPNStatus) {
 
 func trayLabel() string {
 	if platform.IsDevBuild() {
-		return "BEAM (Dev)"
+		return platform.DisplayName + " (Dev)"
 	}
-	return "BEAM"
+	return platform.DisplayName
 }
 
 func describeStatus(lang string, status types.VPNStatus) (statusLabel, tooltip, actionLabel, actionTooltip string, busy, connected bool) {

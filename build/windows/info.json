@@ -6,9 +6,9 @@
 		"0000": {
 			"ProductVersion": "{{.Info.ProductVersion}}",
 			"CompanyName": "{{.Info.CompanyName}}",
-			"FileDescription": "{{.Info.ProductName}}",
+			"FileDescription": "Прдим — VPN клијент са уграђеним језгром Xray",
 			"LegalCopyright": "{{.Info.Copyright}}",
-			"ProductName": "{{.Info.ProductName}}",
+			"ProductName": "Прдим",
 			"Comments": "{{.Info.Comments}}"
 		}
 	}

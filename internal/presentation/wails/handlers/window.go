@@ -54,17 +54,17 @@ func (h *WindowHandler) PickExecutable() types.APIResponse[string] {
 
 	isDarwin := goruntime.GOOS == "darwin"
 
-	options := runtime.OpenDialogOptions{Title: "Select an executable"}
+	options := runtime.OpenDialogOptions{Title: h.rt.DialogLabel("Select an executable", "Изаберите извршну датотеку")}
 	if isDarwin {
-		options.Title = "Select an application"
+		options.Title = h.rt.DialogLabel("Select an application", "Изаберите апликацију")
 		options.Filters = []runtime.FileFilter{
-			{DisplayName: "Applications (*.app)", Pattern: "*.app"},
-			{DisplayName: "All files", Pattern: "*"},
+			{DisplayName: h.rt.DialogLabel("Applications (*.app)", "Апликације (*.app)"), Pattern: "*.app"},
+			{DisplayName: h.rt.DialogLabel("All files", "Све датотеке"), Pattern: "*"},
 		}
 	} else {
 		options.Filters = []runtime.FileFilter{
-			{DisplayName: "Executable files (*.exe)", Pattern: "*.exe"},
-			{DisplayName: "All files", Pattern: "*.*"},
+			{DisplayName: h.rt.DialogLabel("Executable files (*.exe)", "Извршне датотеке (*.exe)"), Pattern: "*.exe"},
+			{DisplayName: h.rt.DialogLabel("All files", "Све датотеке"), Pattern: "*.*"},
 		}
 	}
 

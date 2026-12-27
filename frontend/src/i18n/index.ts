@@ -2,6 +2,7 @@ import i18next from "i18next"
 import { initReactI18next } from "react-i18next"
 
 import { EventsEmit } from "@wailsjs/runtime/runtime"
+import { APP_NAME } from "@/lib/identity"
 import { isWailsNative } from "@/lib/wails-safe"
 import { getLanguageInfo, LANGUAGES, SOURCE_LANGUAGE, type LanguageCode } from "./languages"
 import type { LocaleShape } from "./locale-shape"
@@ -12,15 +13,31 @@ import ru from "./locales/ru"
 import sr from "./locales/sr"
 import tr from "./locales/tr"
 
+// Rebrand inherited copy once at load time (before interpolating user names/URLs),
+// preserving technical tokens such as .BEAM, beam://, beam-core and Beam Source License.
+function rebrandTree<T>(node: T): T {
+    if (typeof node === "string") {
+        return node.replace(/(?<![./-])\b(?:BEAM|Beam)\b(?! Source)/g, APP_NAME) as T
+    }
+    if (node && typeof node === "object") {
+        const copy: Record<string, unknown> = {}
+        for (const [key, value] of Object.entries(node)) {
+            copy[key] = rebrandTree(value)
+        }
+        return copy as T
+    }
+    return node
+}
+
 // Языки, для которых есть словарь. Остальные из LANGUAGES видны в
 // переключателе, но выбрать их нельзя, пока нет перевода.
 const RESOURCES: Partial<Record<LanguageCode, { translation: LocaleShape<typeof ru> }>> = {
     sr: { translation: sr },
-    ru: { translation: ru },
-    en: { translation: en },
-    "zh-CN": { translation: zhCN },
-    tr: { translation: tr },
-    fa: { translation: fa },
+    ru: { translation: rebrandTree(ru) },
+    en: { translation: rebrandTree(en) },
+    "zh-CN": { translation: rebrandTree(zhCN) },
+    tr: { translation: rebrandTree(tr) },
+    fa: { translation: rebrandTree(fa) },
 }
 
 const STORAGE_KEY = "beam-language"

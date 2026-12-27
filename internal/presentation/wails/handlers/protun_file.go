@@ -18,11 +18,11 @@ func (h *WindowHandler) SaveProTunFile(content string, suggestedName string) typ
 	}
 
 	path, err := runtime.SaveFileDialog(ctx, runtime.SaveDialogOptions{
-		Title:                "Save ProTun schema",
+		Title:                h.rt.DialogLabel("Save ProTun schema", "Сачувај ProTun шему"),
 		DefaultFilename:      ensureExt(suggestedName, ".protun"),
 		CanCreateDirectories: true,
 		Filters: []runtime.FileFilter{
-			{DisplayName: "ProTun schema (*.protun)", Pattern: "*.protun"},
+			{DisplayName: h.rt.DialogLabel("ProTun schema (*.protun)", "ProTun шема (*.protun)"), Pattern: "*.protun"},
 		},
 	})
 	if err != nil {

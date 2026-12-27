@@ -177,9 +177,9 @@ func main() {
 	app.setWebviewGpuDisabled(gpuDisabled)
 	app.setPreviousSession(previous)
 
-	title := "BEAM"
+	title := platform.DisplayName
 	if platform.IsDevBuild() {
-		title = "BEAM (Dev)"
+		title = platform.DisplayName + " (Dev)"
 	}
 
 	width, height := 900, 650
@@ -215,8 +215,8 @@ func main() {
 				HideToolbarSeparator:       true,
 			},
 			About: &mac.AboutInfo{
-				Title:   "Beam",
-				Message: "© 2025 Blerk",
+				Title:   platform.DisplayName,
+				Message: "© 2026 Blerk",
 			},
 		},
 		OnStartup:     app.startup,

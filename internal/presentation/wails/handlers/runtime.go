@@ -37,6 +37,14 @@ func (r *Runtime) Language() string {
 	return lang
 }
 
+// DialogLabel picks the Serbian or English label for native OS file dialogs.
+func (r *Runtime) DialogLabel(english, serbian string) string {
+	if r.Language() == "sr" {
+		return serbian
+	}
+	return english
+}
+
 func (r *Runtime) SetContext(ctx context.Context) {
 	r.mu.Lock()
 	r.ctx = ctx

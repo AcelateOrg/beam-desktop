@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr-Cyrl">
 <head>
     <meta charset="UTF-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <link href="/beam.png" rel="icon" type="image/png"/>
-    <title>beam-app</title>
+    <title>Прдим</title>
     <script>
         // Ставит палитру до первой отрисовки, чтобы не было вспышки темы.
         // Палитры генерируются в src/themes/controller.ts и кэшируются в
@@ -66,15 +66,21 @@
         // Бандл (а с ним и i18n) мог не загрузиться, поэтому тексты здесь свои.
         // Язык — тот же ключ localStorage, что пишет src/i18n; нет перевода — английский.
         var TEXTS = {
+            sr: {
+                title: 'Прдим није успео да исцрта интерфејс',
+                hint: 'Покушајте у менију иконе Прдима у системској траци ставку „Црн прозор? Покрени без GPU-а“. ' +
+                    'Ако то не помогне, пошаљите програмерима %APPDATA%\\Beam\\logs\\crash.log.',
+                empty: 'Интерфејс се није учитао (није било грешака у скрипти).'
+            },
             ru: {
-                title: 'BEAM не смог отрисовать интерфейс',
-                hint: 'Попробуйте в меню значка BEAM в трее пункт «Black window? Restart without GPU». ' +
+                title: 'Прдим не смог отрисовать интерфейс',
+                hint: 'Попробуйте в меню значка «Прдим» в трее пункт «Чёрное окно? Перезапустить без GPU». ' +
                     'Если не помогло, пришлите разработчику %APPDATA%\\Beam\\logs\\crash.log.',
                 empty: 'Интерфейс не загрузился (ошибок скрипта не было).'
             },
             en: {
-                title: 'BEAM failed to render the interface',
-                hint: 'Try "Black window? Restart without GPU" in the BEAM tray icon menu. ' +
+                title: 'Прдим failed to render the interface',
+                hint: 'Try "Black window? Restart without GPU" in the Прдим tray icon menu. ' +
                     'If that does not help, send %APPDATA%\\Beam\\logs\\crash.log to the developer.',
                 empty: 'The interface did not load (no script errors).'
             }
@@ -82,7 +88,7 @@
         function bootLanguage() {
             var code = null;
             try { code = localStorage.getItem('beam-language'); } catch (e) {}
-            if (!code) code = (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+            if (!code) code = 'sr';
             return TEXTS[code] ? code : 'en';
         }
         var text = TEXTS[bootLanguage()];
