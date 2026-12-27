@@ -21,6 +21,11 @@ export default {
         toggle: "Toggle sidebar",
     },
 
+    sound: {
+        mute: "Mute sounds",
+        enable: "Enable sounds",
+    },
+
     // ─── Обновление приложения ──────────────────────────────────────────
 
     update: {

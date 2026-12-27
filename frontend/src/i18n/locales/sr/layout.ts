@@ -18,6 +18,11 @@ export default {
         toggle: "Прикажи или сакриј бочну траку",
     },
 
+    sound: {
+        mute: "Утишај звуке",
+        enable: "Укључи звуке",
+    },
+
     update: {
         available: "Доступно је ажурирање",
         version: "Верзија {{version}}",

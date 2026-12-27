@@ -21,6 +21,11 @@ export default {
         toggle: "Kenar çubuğunu aç/kapat",
     },
 
+    sound: {
+        mute: "Sesleri kapat",
+        enable: "Sesleri aç",
+    },
+
     // ─── Обновление приложения ──────────────────────────────────────────
 
     update: {
