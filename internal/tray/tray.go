@@ -6,6 +6,7 @@ import (
 
 type Manager interface {
 	Sync(types.VPNStatus)
+	SetLanguage(string)
 	Quit()
 }
 

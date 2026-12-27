@@ -8,13 +8,33 @@ import (
 type Runtime struct {
 	mu                 sync.RWMutex
 	ctx                context.Context
+	language           string
 	shouldMinimizeFunc func() bool
 	hideWindowFunc     func()
 	quitAppFunc        func()
 }
 
 func NewRuntime() *Runtime {
-	return &Runtime{}
+	return &Runtime{language: "sr"}
+}
+
+func (r *Runtime) SetLanguage(language string) {
+	if language == "" {
+		return
+	}
+	r.mu.Lock()
+	r.language = language
+	r.mu.Unlock()
+}
+
+func (r *Runtime) Language() string {
+	r.mu.RLock()
+	lang := r.language
+	r.mu.RUnlock()
+	if lang == "" {
+		return "sr"
+	}
+	return lang
 }
 
 func (r *Runtime) SetContext(ctx context.Context) {

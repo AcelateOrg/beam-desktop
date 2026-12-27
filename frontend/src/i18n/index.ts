@@ -1,17 +1,21 @@
 import i18next from "i18next"
 import { initReactI18next } from "react-i18next"
 
+import { EventsEmit } from "@wailsjs/runtime/runtime"
+import { isWailsNative } from "@/lib/wails-safe"
 import { getLanguageInfo, LANGUAGES, SOURCE_LANGUAGE, type LanguageCode } from "./languages"
 import type { LocaleShape } from "./locale-shape"
 import en from "./locales/en"
 import zhCN from "./locales/zh-CN"
 import fa from "./locales/fa"
 import ru from "./locales/ru"
+import sr from "./locales/sr"
 import tr from "./locales/tr"
 
 // Языки, для которых есть словарь. Остальные из LANGUAGES видны в
 // переключателе, но выбрать их нельзя, пока нет перевода.
 const RESOURCES: Partial<Record<LanguageCode, { translation: LocaleShape<typeof ru> }>> = {
+    sr: { translation: sr },
     ru: { translation: ru },
     en: { translation: en },
     "zh-CN": { translation: zhCN },
@@ -34,27 +38,24 @@ function readStoredLanguage(): LanguageCode | null {
     }
 }
 
-// Первый запуск: берём язык системы, если он у нас есть. Сравниваем и
-// полный тег (zh-CN), и основной язык (ru из ru-RU).
-function detectSystemLanguage(): LanguageCode | null {
-    for (const tag of navigator.languages ?? [navigator.language]) {
-        if (!tag) continue
-        const exact = LANGUAGES.find((l) => l.code.toLowerCase() === tag.toLowerCase())
-        if (exact && isLanguageAvailable(exact.code)) return exact.code
-        const base = tag.split("-")[0].toLowerCase()
-        const byBase = LANGUAGES.find((l) => l.code.split("-")[0].toLowerCase() === base)
-        if (byBase && isLanguageAvailable(byBase.code)) return byBase.code
-    }
-    return null
-}
-
 function applyDocumentLanguage(code: LanguageCode) {
+    if (typeof document === "undefined") return
     const info = getLanguageInfo(code)
-    document.documentElement.lang = info.code
+    document.documentElement.lang = info.code === "sr" ? "sr-Cyrl" : info.code
     document.documentElement.dir = info.dir
 }
 
-const initialLanguage = readStoredLanguage() ?? detectSystemLanguage() ?? SOURCE_LANGUAGE
+export function syncNativeLanguage(code: LanguageCode) {
+    if (!isWailsNative()) return
+    try {
+        EventsEmit("app:ui-language", code)
+    } catch {
+        // Ignore when the native runtime bridge is unavailable.
+    }
+}
+
+// Default to Serbian Cyrillic on first launch; respect existing stored selections.
+const initialLanguage = readStoredLanguage() ?? "sr"
 
 void i18next.use(initReactI18next).init({
     resources: RESOURCES,
@@ -63,6 +64,7 @@ void i18next.use(initReactI18next).init({
     load: "currentOnly",
     // Недопереведённый язык добирает строки из английского, а тот из русского (исходника).
     fallbackLng: {
+        sr: ["en", SOURCE_LANGUAGE],
         "zh-CN": ["en", SOURCE_LANGUAGE],
         en: [SOURCE_LANGUAGE],
         tr: ["en", SOURCE_LANGUAGE],
@@ -95,6 +97,7 @@ export async function setLanguage(code: LanguageCode): Promise<void> {
         // Без localStorage язык просто не запомнится до следующего запуска.
     }
     applyDocumentLanguage(code)
+    syncNativeLanguage(code)
     await i18next.changeLanguage(code)
 }
 

@@ -27,6 +27,7 @@ import { isWailsNative } from "@/lib/wails-safe"
 import { initPlatform, PLATFORM_OVERRIDE_CHANGED_EVENT } from "@/lib/platform"
 import { initPointerEventsGuard } from "@/lib/pointer-events-guard"
 import { useLanguage } from "@/i18n/useLanguage"
+import { syncNativeLanguage } from "@/i18n"
 import { getLanguageInfo } from "@/i18n/languages"
 import { Direction } from "radix-ui"
 
@@ -78,6 +79,10 @@ export default function App() {
         window.addEventListener(PLATFORM_OVERRIDE_CHANGED_EVENT, handler)
         return () => window.removeEventListener(PLATFORM_OVERRIDE_CHANGED_EVENT, handler)
     }, [])
+
+    useEffect(() => {
+        syncNativeLanguage(language)
+    }, [language])
 
     useEffect(() => {
         void initPlatform()

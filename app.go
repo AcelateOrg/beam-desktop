@@ -116,6 +116,20 @@ func (a *App) startup(ctx context.Context) {
 	a.syncTrayStatus(a.container.VPNManager().GetStatus())
 	a.queueOpenTargets(os.Args[1:])
 
+	runtime.EventsOn(ctx, "app:ui-language", func(data ...interface{}) {
+		if len(data) == 0 {
+			return
+		}
+		lang, ok := data[0].(string)
+		if !ok || lang == "" {
+			return
+		}
+		a.container.Runtime().SetLanguage(lang)
+		if tm := a.container.TrayManager(); tm != nil {
+			tm.SetLanguage(lang)
+		}
+	})
+
 	runtime.EventsOn(ctx, "app:webview-visibility", func(data ...interface{}) {
 		visible := true
 		if len(data) > 0 {
