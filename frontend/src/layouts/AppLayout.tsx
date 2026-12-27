@@ -5,6 +5,7 @@ import BackdropLayer from "@/components/app/BackdropLayer";
 import { Outlet, useLocation } from "react-router-dom";
 import TitleBar from "@/components/app/TitleBar";
 import WindowControls from "@/components/app/WindowsControls";
+import { useVPN } from "@/hooks/useVPN";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -36,8 +37,10 @@ function ContentSurface({ children }: { children: React.ReactNode }) {
 
 export default function AppLayout() {
     const location = useLocation()
+    const { isConnected, isLoading, hasError } = useVPN()
     const [onboardingEnter, setOnboardingEnter] = useState(false)
     const pageContentRef = useRef<HTMLDivElement>(null)
+    const fanSpeed = hasError ? "error" : isLoading ? "connecting" : isConnected ? "connected" : "idle"
 
     useEffect(() => {
         const node = pageContentRef.current
@@ -73,7 +76,10 @@ export default function AppLayout() {
         <SidebarProvider>
             <BackdropLayer />
             <WindowControls />
-            <div className={cn("flex h-screen w-full", onboardingEnter && "app-layout-onboarding-enter")}>
+            <div
+                data-fan-speed={fanSpeed}
+                className={cn("prdim-shell flex h-screen w-full", onboardingEnter && "app-layout-onboarding-enter")}
+            >
                 <AppSidebar />
                 <div className="flex flex-col flex-1 h-screen overflow-hidden">
                     <TitleBar className="app-backdrop-clear w-full flex-shrink-0 bg-sidebar" />

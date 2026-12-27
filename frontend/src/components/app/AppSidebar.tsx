@@ -1,6 +1,7 @@
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader } from "@/components/ui/sidebar"
 import { NavMain } from "@/components/app/NavMain"
 import UpdateIndicator from "@/components/app/UpdateIndicator"
+import { Wordmark } from "@/components/app/Wordmark"
 import {LuCog, LuScrollText, LuWifi, LuServer, LuUsers, LuPlug, LuSplit} from "react-icons/lu"
 import { getPlatform } from "@/lib/platform"
 import { useProfiles } from "@/hooks/useProfiles"
@@ -33,22 +34,13 @@ export default function AppSidebar({ ...props }: React.ComponentProps<typeof Sid
             <SidebarHeader className={isMacOS ? "p-0" : "p-3"}>
                 {isMacOS ? (
                     <div
-                        className="h-[var(--titlebar-height)] w-full"
+                        className="flex min-h-[var(--titlebar-height)] w-full items-center justify-center pt-5 pb-1"
                         style={{ "--wails-draggable": "drag" } as React.CSSProperties}
-                    />
+                    >
+                        <Wordmark compact />
+                    </div>
                 ) : (
-                    <>
-                        <img
-                            className="w-36 dark:hidden"
-                            src="/beamfull-dark.png"
-                            alt="Beam"
-                        />
-                        <img
-                            className="w-36 hidden dark:block"
-                            src="/beamfull.png"
-                            alt="Beam"
-                        />
-                    </>
+                    <Wordmark compact />
                 )}
             </SidebarHeader>
             <SidebarContent className={isMacOS ? "-mt-2" : undefined}>

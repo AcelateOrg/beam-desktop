@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { Fan, Loader2 } from 'lucide-react';
 import { useVPN } from '@/hooks/useVPN';
+import { APP_NAME } from '@/lib/identity';
 import { cn } from '@/lib/utils';
 import { useServerSwitch } from '@/stores/serverSwitchStore';
 import { RADIAL_HOLD_MS, useServerRadial } from '@/components/app/ServerRadial';
@@ -25,8 +27,6 @@ const GLOW = {
     backdropScale: 1.25,
     backdropAppearMs: 800,
     backdropHideMs: 300,
-    shadowInnerSize: '18px',
-    shadowOuterSize: '60px',
 } as const;
 
 type Rgb = [number, number, number];
@@ -84,6 +84,7 @@ export default function ConnectButton({ preview = false }: { preview?: boolean }
     const [isHovered, setIsHovered] = useState(false);
     const [isPressed, setIsPressed] = useState(false);
     const [isExploding, setIsExploding] = useState(false);
+    const [puffKey, setPuffKey] = useState(0);
 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const buttonRef = useRef<HTMLButtonElement | null>(null);
@@ -118,6 +119,7 @@ const now = performance.now();
     useEffect(() => {
         if (switchPhase !== 'switched' || preview) return;
         setIsExploding(true);
+        setPuffKey((n) => n + 1);
         const timer = setTimeout(() => setIsExploding(false), 650);
         return () => clearTimeout(timer);
     }, [switchPhase, preview]);
@@ -129,6 +131,7 @@ const now = performance.now();
 
         if (prevLoadingRef.current && !isLoading && isConnected) {
             setIsExploding(true);
+            setPuffKey((n) => n + 1);
             const timer = setTimeout(() => setIsExploding(false), 650);
             return () => clearTimeout(timer);
         }
@@ -343,38 +346,12 @@ const now = performance.now();
             ? { css: 'rgb(249 115 22)', tw: 'bg-orange-500' }
             : { css: 'var(--sidebar-primary)', tw: 'bg-sidebar-primary' };
 
-    const glowColor = (alpha: number) =>
-        `color-mix(in oklab, ${glowVars.css} ${alpha}%, transparent)`;
-
     const backdropStyle: React.CSSProperties = {
         transition: `opacity ${isActiveGlow ? GLOW.backdropAppearMs : GLOW.backdropHideMs}ms ease-out, transform 800ms cubic-bezier(0.16, 1.2, 0.3, 1)`,
         opacity: isActiveGlow ? GLOW.backdropOpacity : 0,
         transform: isActiveGlow ? `scale(${GLOW.backdropScale})` : 'scale(0.95)',
         animation: isActiveGlow ? 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite' : 'none',
     };
-
-    // Тень в покое — тёмная, но не чисто чёрная: фон темы, затемнённый до
-    // тени, чтобы она ложилась в палитру и не выглядела грязным пятном.
-    const shadowMix = (alpha: number) =>
-        `color-mix(in oklab, color-mix(in oklab, var(--background) 35%, black) ${alpha}%, transparent)`;
-
-    const restingShadow = [
-        `0 10px 28px -8px ${shadowMix(55)}`,
-        `0 2px 6px -2px ${shadowMix(35)}`,
-        'inset 0 1px 1px 0 rgba(255, 255, 255, 0.07)',
-    ].join(', ');
-
-    const hoveredShadow = [
-        `0 16px 36px -8px ${shadowMix(65)}`,
-        `0 4px 10px -2px ${shadowMix(40)}`,
-        'inset 0 1px 1px 0 rgba(255, 255, 255, 0.12)',
-    ].join(', ');
-
-    const activeShadow = `0 0 ${GLOW.shadowInnerSize} 4px ${glowColor(65)},
-                          0 0 ${GLOW.shadowOuterSize} 16px ${glowColor(25)},
-                          inset 0 1px 1px 0 rgba(255, 255, 255, 0.3)`;
-
-    const boxShadow = isActiveGlow ? activeShadow : isHovered ? hoveredShadow : restingShadow;
 
 const currentScale = isLoading
         ? 'scale(0.96)'
@@ -468,6 +445,8 @@ const currentScale = isLoading
             <button
                 ref={buttonRef}
                 type="button"
+                aria-label={APP_NAME}
+                data-turbine-state={hasError ? 'error' : isConnected ? (isNoInternet ? 'no-internet' : 'connected') : 'idle'}
                 onClick={handleClick}
                 {...radial.handlers}
                 tabIndex={preview ? -1 : undefined}
@@ -479,59 +458,21 @@ const currentScale = isLoading
                 style={{
                     width: 'var(--connect-btn-size)',
                     height: 'var(--connect-btn-size)',
-                    boxShadow,
                     transform: isBreathing ? undefined : currentScale,
                     transition: isLoading
                         ? 'transform 450ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 500ms ease'
                         : isExploding
-                            ? 'transform 650ms cubic-bezier(0.18, 1.45, 0.32, 1), box-shadow 400ms ease, background-color 300ms ease'
-                            : 'transform 260ms ease-out, box-shadow 400ms ease, background-color 300ms ease',
+                            ? 'transform 650ms cubic-bezier(0.18, 1.45, 0.32, 1), box-shadow 400ms ease'
+                            : 'transform 260ms ease-out, box-shadow 400ms ease',
                     animation: isBreathing ? 'beam-breathe 4s ease-in-out infinite' : 'none',
                 }}
-                className={cn(
-                    'group relative z-10 rounded-full overflow-hidden outline-none cursor-pointer border transition-colors duration-300',
-                    hasError
-                        ? 'bg-destructive border-destructive text-destructive-foreground'
-                        : isConnected
-                            ? isNoInternet
-                                ? 'bg-orange-500 border-orange-400 text-white'
-                                : 'bg-sidebar-primary border-sidebar-primary text-primary-foreground'
-                            : 'bg-card hover:bg-[color-mix(in_oklab,var(--sidebar-primary)_7%,var(--card))] border-border hover:border-sidebar-primary/45 text-foreground'
-                )}
+                className="prdim-turbine group relative z-10 grid place-items-center rounded-full outline-none cursor-pointer disabled:opacity-70"
             >
-                <div
-                    className={cn(
-                        "relative z-10 flex h-full w-full items-center justify-center p-[21%]",
-                        isLoading && "animate-[beam-micro-hum_70ms_infinite_linear_1.8s]"
-                    )}
-                >
-                    {/* Логотип — маска цвета currentColor. В активных состояниях он всегда
-                        белый (а не primary-foreground, который на пастельных акцентах тёмный),
-                        в неактивном — белый в тёмных темах и цвета акцента в светлых
-                        (как раньше фирменный голубой логотип на светлом фоне). */}
-                    <span
-                        role="img"
-                        aria-label="BEAM"
-                        style={{
-                            WebkitMaskImage: 'url(/beam.png)',
-                            maskImage: 'url(/beam.png)',
-                            WebkitMaskSize: 'contain',
-                            maskSize: 'contain',
-                            WebkitMaskRepeat: 'no-repeat',
-                            maskRepeat: 'no-repeat',
-                            WebkitMaskPosition: 'center',
-                            maskPosition: 'center',
-                        }}
-                        className={cn(
-                            'block h-full w-full bg-current transition-all duration-300 ease-out',
-                            (isConnected || hasError) && 'text-white opacity-100',
-                            !isConnected && !hasError && 'text-sidebar-primary dark:text-foreground opacity-75 group-hover:opacity-95',
-                            isLoading && 'opacity-25 scale-90 blur-[0.3px]',
-                            isSwitching && 'opacity-60 scale-90',
-                            isHovered && !isLoading && 'scale-105'
-                        )}
-                    />
-                </div>
+                <Fan className="prdim-rotor" aria-hidden="true" />
+                <span aria-hidden="true" className="prdim-hub">
+                    {isLoading ? <Loader2 className="size-3/5 motion-safe:animate-spin" /> : '💩'}
+                </span>
+                {puffKey > 0 && <span key={puffKey} aria-hidden="true" className="prdim-puff">💨</span>}
             </button>
 
             {radial.overlay}

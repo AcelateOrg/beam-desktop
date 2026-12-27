@@ -31,6 +31,7 @@ export default function WindowControls() {
             style={{ "--wails-draggable": "no-drag" } as React.CSSProperties}
         >
             <Button
+                data-window-control
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7 hover:bg-muted"
@@ -40,6 +41,7 @@ export default function WindowControls() {
             </Button>
 
             <Button
+                data-window-control
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7 hover:bg-muted"
@@ -49,6 +51,7 @@ export default function WindowControls() {
             </Button>
 
             <Button
+                data-window-control
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7 hover:bg-destructive hover:text-destructive-foreground transition-colors"

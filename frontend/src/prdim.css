@@ -1,0 +1,146 @@
+/* A chrome-and-neon souvenir fan in the Serbian tricolour. */
+.prdim-titlebar {
+    background-image: linear-gradient(#c6363c 0 33%, #2453a4 33% 67%, white 67%);
+    background-size: 100% 5px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+}
+
+.prdim-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34em;
+    font: 900 clamp(1.6rem, 5.5vw, 3.3rem)/1 Rubik, sans-serif;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.prdim-wordmark-compact {
+    font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+}
+
+.prdim-wordmark img {
+    width: 1.44em;
+    border-radius: 0.1em;
+    box-shadow: 0 0 0 1px #081738, 0 2px 4px #0005;
+    transform: rotate(-7deg);
+}
+
+.prdim-wordmark strong {
+    color: #ffdf52;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    transform: skew(-10deg) rotate(-3deg);
+    -webkit-text-stroke: 0.08em #14162b;
+    paint-order: stroke fill;
+    text-shadow: 0.065em 0.09em #fa3946, 0.13em 0.18em #3665fa;
+}
+
+.prdim-wordmark .prdim-rotor {
+    width: 1.1em;
+    height: 1.1em;
+    color: #ef4149;
+    fill: currentColor;
+    stroke-width: 1;
+    flex-shrink: 0;
+}
+
+.prdim-wordmark .prdim-rotor:last-child {
+    color: #498cff;
+    animation-direction: reverse;
+}
+
+.prdim-shell [data-slot="sidebar-menu-button"][aria-current="page"] {
+    background: linear-gradient(120deg, #a71732, #19387b 85%);
+    color: white;
+    box-shadow: inset 0 -3px white, 0 2px 0 #101d39;
+    font-weight: 700;
+}
+
+.prdim-shell nav a [aria-current="page"] > span:first-child {
+    background: linear-gradient(120deg, #a71732, #19387b 85%);
+    color: white;
+    box-shadow: inset 0 -2px white, 0 2px 0 #101d39;
+}
+
+[data-fan-speed="connecting"] { --rotor-period: 0.85s; }
+[data-fan-speed="connected"]  { --rotor-period: 0.52s; }
+[data-fan-speed="error"]      { --rotor-period: 9s; }
+
+.prdim-turbine {
+    --lamp: #ffcc39;
+    background:
+        radial-gradient(circle, #121a31 60%, transparent 61%),
+        repeating-conic-gradient(#d33340 0deg 12deg, #143984 12deg 24deg, #fff 24deg 36deg);
+    border: 4px solid #172445;
+    box-shadow: 0 0 0 2px #bbc9df, 0 6px 0 2px #091633, 0 0 54px -10px var(--lamp);
+    font-size: clamp(1.9rem, 7vmin, 3.6rem);
+}
+
+.prdim-turbine[data-turbine-state="connected"]   { --lamp: #8dff44; }
+.prdim-turbine[data-turbine-state="no-internet"] { --lamp: #ff9b30; }
+.prdim-turbine[data-turbine-state="error"]       { --lamp: #ff4a67; }
+
+.prdim-turbine .prdim-rotor {
+    width: 86%;
+    height: 86%;
+    stroke: #dfedff;
+    stroke-width: 0.32;
+    fill: #3881e6;
+}
+
+.prdim-hub {
+    position: absolute;
+    width: 36%;
+    height: 36%;
+    display: grid;
+    place-items: center;
+    color: var(--lamp);
+    background: #15213b;
+    border-radius: 100%;
+    box-shadow: 0 0 0 3px, 0 0 0 6px #081738, 0 0 25px;
+    line-height: 1;
+}
+
+.prdim-puff {
+    position: absolute;
+    left: 60%;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.prdim-readout {
+    margin-top: 0.35rem;
+    padding: 0.25rem 0.95rem;
+    border: 2px ridge #8eabc4;
+    border-radius: 0.35rem;
+    background: #0d1b26;
+    color: #b6ff54;
+    text-shadow: 0 0 7px #adff46aa;
+    text-transform: uppercase;
+    font-family: ui-monospace, monospace;
+    font-weight: 800;
+    letter-spacing: 0.025em;
+}
+
+@keyframes prdim-exhaust {
+    from { transform: translate(0, 0) scale(0.45); opacity: 1; }
+    to   { transform: translate(155%, -95%) scale(1.7); opacity: 0; }
+}
+
+@keyframes prdim-spin {
+    to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .prdim-puff { animation: prdim-exhaust 0.85s ease-out; }
+    .prdim-rotor { animation: prdim-spin var(--rotor-period, 2.6s) linear infinite; }
+    .prdim-shell :is(button:enabled, nav a):active:not([data-window-control]) {
+        rotate: -2deg;
+        scale: 0.96;
+    }
+    .prdim-shell [data-slot="sidebar-menu-button"]:hover svg,
+    .prdim-shell nav a:hover svg {
+        animation: prdim-spin 0.65s linear infinite;
+    }
+}

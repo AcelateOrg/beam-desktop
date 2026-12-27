@@ -18,6 +18,7 @@ import { useLanguage } from "@/i18n/useLanguage"
 import AddModal from "@/components/app/profiles/AddModal"
 import TitleBar from "@/components/app/TitleBar"
 import WindowControls from "@/components/app/WindowsControls"
+import { Wordmark } from "@/components/app/Wordmark"
 import { Button } from "@/components/ui/button"
 import CountryFlag from "@/components/ui/country-flag"
 import { SidebarProvider } from "@/components/ui/sidebar"
@@ -496,16 +497,7 @@ export default function Onboarding() {
                             >
                                 {isWelcome ? (
                                     <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
-                                        <img
-                                            src="/beamfull-dark.png"
-                                            className="h-16 w-auto dark:hidden"
-                                            alt="BEAM"
-                                        />
-                                        <img
-                                            src="/beamfull.png"
-                                            className="hidden h-16 w-auto dark:block"
-                                            alt="BEAM"
-                                        />
+                                        <Wordmark />
 
                                         <h1 className="mt-8 text-3xl font-semibold tracking-normal">
                                             {t("onboarding.welcome.title")}

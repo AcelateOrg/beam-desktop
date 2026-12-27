@@ -12,6 +12,7 @@ import type { types } from "@wailsjs/go/models"
 import { useUpdate } from "@/hooks/useUpdate"
 import { useUpdateStore } from "@/stores/updateStore"
 import UpdateModal from "@/components/app/UpdateModal"
+import { Wordmark } from "@/components/app/Wordmark"
 import { cn } from "@/lib/utils"
 
 const LOGO_CLICKS_REQUIRED = 10
@@ -135,18 +136,7 @@ export default function AboutApp() {
                             onClick={handleLogoClick}
                             className="cursor-pointer outline-none focus:outline-none"
                         >
-                            <img
-                                src="/beamfull-dark.png"
-                                className="w-60 drop-shadow-sm transition-transform active:scale-95 duration-100 dark:hidden"
-                                alt="Logo"
-                                draggable={false}
-                            />
-                            <img
-                                src="/beamfull.png"
-                                className="w-60 drop-shadow-sm transition-transform active:scale-95 duration-100 hidden dark:block"
-                                alt="Logo"
-                                draggable={false}
-                            />
+                            <Wordmark />
                         </button>
                     </div>
 

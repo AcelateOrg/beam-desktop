@@ -57,15 +57,15 @@ export default function MainPage() {
                         <ConnectButton />
 
                         <span className={cn(
-                            "text-xl font-extrabold text-center transition-colors duration-300",
+                            "prdim-readout text-base text-center transition-colors duration-300",
                             getStatusColor()
                         )}>
                             {isConnected && isHealthy && switchPhase !== "switching" ? (
                                 <EncryptedText
                                     key={switchPhase}
                                     text={getStatusText()}
-                                    encryptedClassName="text-neutral-500"
-                                    revealedClassName="dark:text-white text-black"
+                                    encryptedClassName="text-lime-400/50"
+                                    revealedClassName="text-[#b6ff54]"
                                     revealDelayMs={40}
                                 />
                             ) : (
